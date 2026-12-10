@@ -1,0 +1,31 @@
+package com.omkar.ledger;
+
+import jakarta.persistence.*;
+import java.time.Instant;
+
+@Entity
+@Table(name = "accounts")
+public class Account {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String ownerName;
+
+    @Column(nullable = false, updatable = false)
+    private Instant createdAt;
+
+    protected Account() {
+    }
+
+    public Account(String ownerName) {
+        this.ownerName = ownerName;
+        this.createdAt = Instant.now();
+    }
+
+    public Long getId() { return id; }
+    public String getOwnerName() { return ownerName; }
+    public Instant getCreatedAt() { return createdAt; }
+}
