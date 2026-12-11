@@ -15,5 +15,5 @@ public class Transfer {
     private Instant createdAt = Instant.now();
 
     public Long getId() { return id; }
-    public Instant getCreateAt() { return createdAt; }
+    public Instant getCreatedAt() { return createdAt; }
 }
