@@ -15,6 +15,10 @@ public class LedgerEntry {
     @JoinColumn(name = "account_id", nullable = false, updatable = false)
     private Account account;
 
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "transfer_id", nullable = false, updatable = false)
+    private Transfer transfer;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, updatable = false)
     private EntryType entryType;
@@ -28,11 +32,12 @@ public class LedgerEntry {
     protected LedgerEntry() {
     }
 
-    public LedgerEntry(Account account, EntryType entryType, long amountPaise) {
+    public LedgerEntry(Transfer transfer, Account account, EntryType entryType, long amountPaise) {
         if (amountPaise <= 0) {
             throw new IllegalArgumentException("Transaction amount must be positive");
         }
 
+        this.transfer = transfer;
         this.account = account;
         this.entryType = entryType;
         this.amountPaise = amountPaise;
@@ -40,6 +45,7 @@ public class LedgerEntry {
     }
 
     public Long getId() { return id; }
+    public Transfer getTransfer() { return transfer; }
     public Account getAccount() { return account; }
     public EntryType getEntryType() { return entryType; }
     public long getAmountPaise() { return amountPaise; }
