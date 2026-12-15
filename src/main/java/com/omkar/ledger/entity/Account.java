@@ -1,4 +1,4 @@
-package com.omkar.ledger;
+package com.omkar.ledger.entity;
 
 import jakarta.persistence.*;
 import java.time.Instant;

@@ -1,5 +1,7 @@
-package com.omkar.ledger;
+package com.omkar.ledger.controller;
 
+import com.omkar.ledger.entity.Account;
+import com.omkar.ledger.repository.AccountRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
