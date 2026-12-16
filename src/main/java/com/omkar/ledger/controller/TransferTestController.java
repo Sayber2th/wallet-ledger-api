@@ -4,10 +4,7 @@ import com.omkar.ledger.entity.*;
 import com.omkar.ledger.repository.*;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
 
 @RestController
 public class TransferTestController {
@@ -36,28 +33,5 @@ public class TransferTestController {
         ledgerEntryRepository.save(new LedgerEntry(transfer, to, EntryType.CREDIT, 10000));
 
         return transfer;
-    }
-
-    @GetMapping("test/accounts/{id}/balance")
-    public long getAccountBalance(@PathVariable Long id) {
-        long accountBalance = 0;
-        List<LedgerEntry> ledgerEntries = ledgerEntryRepository.findByAccountId(id);
-
-        for (LedgerEntry entry : ledgerEntries)
-        {
-            EntryType entryType = entry.getEntryType();
-            long entryAmount = entry.getAmountPaise();
-
-            if(entryType == EntryType.DEBIT)
-            {
-                accountBalance -= entryAmount;
-            }
-            else if (entryType == EntryType.CREDIT)
-            {
-                accountBalance += entryAmount;
-            }
-        }
-
-        return accountBalance;
     }
 }

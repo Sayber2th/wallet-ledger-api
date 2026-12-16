@@ -31,4 +31,9 @@ public class AccountController {
     public List<Account> getAllAccounts() {
         return accountService.getAllAccounts();
     }
+
+    @GetMapping("/accounts/{id}/balance")
+    public long getBalance(@PathVariable Long id) {
+        return accountService.getBalance(id);
+    }
 }
