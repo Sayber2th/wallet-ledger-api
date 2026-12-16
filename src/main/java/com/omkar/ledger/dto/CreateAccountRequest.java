@@ -1,5 +1,7 @@
 package com.omkar.ledger.dto;
 
-public record CreateAccountRequest(String ownerName) {
-    
+import jakarta.validation.constraints.NotBlank;
+
+public record CreateAccountRequest(@NotBlank String ownerName) {
+
 }
