@@ -6,6 +6,8 @@ import com.omkar.ledger.service.AccountService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 public class AccountController {
 
@@ -23,5 +25,10 @@ public class AccountController {
     @GetMapping("/accounts/{id}")
     public Account getAccountById(@PathVariable Long id) {
         return accountService.getAccount(id);
+    }
+
+    @GetMapping("/accounts")
+    public List<Account> getAllAccounts() {
+        return accountService.getAllAccounts();
     }
 }
