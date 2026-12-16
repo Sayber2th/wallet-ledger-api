@@ -1,6 +1,8 @@
 package com.omkar.ledger.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
+
 import java.time.Instant;
 
 @Entity
@@ -17,6 +19,10 @@ public class Account {
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Column(nullable = false)
+    @ColumnDefault("false")
+    private boolean external;
+
     protected Account() {
     }
 
@@ -28,4 +34,5 @@ public class Account {
     public Long getId() { return id; }
     public String getOwnerName() { return ownerName; }
     public Instant getCreatedAt() { return createdAt; }
+    public boolean isExternal() { return external; }
 }
