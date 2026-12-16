@@ -18,12 +18,6 @@ public class AccountTestController {
         this.accountRepository = accountRepository;
     }
 
-    @GetMapping("/test/accounts/create")
-    public Account createTestAccount() {
-        Account account = new Account("Test User");
-        return accountRepository.save(account);
-    }
-
     @GetMapping("test/accounts")
     public List<Account> listTestAccounts() {
         return accountRepository.findAll();
