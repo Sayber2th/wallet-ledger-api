@@ -2,7 +2,10 @@ package com.omkar.ledger.service;
 
 import com.omkar.ledger.entity.Account;
 import com.omkar.ledger.repository.AccountRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class AccountService {
@@ -15,5 +18,9 @@ public class AccountService {
     public Account createAccount(String accountOwnerName) {
         Account account = new Account(accountOwnerName);
         return accountRepository.save(account);
+    }
+
+    public Account getAccount(Long id) {
+        return accountRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 }
