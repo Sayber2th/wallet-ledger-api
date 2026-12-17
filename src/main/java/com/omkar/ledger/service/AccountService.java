@@ -27,7 +27,7 @@ public class AccountService {
     }
 
     public Account getAccount(Long id) {
-        return accountRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return accountRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account with id " + id + " not found"));
     }
 
     public List<Account> getAllAccounts() {

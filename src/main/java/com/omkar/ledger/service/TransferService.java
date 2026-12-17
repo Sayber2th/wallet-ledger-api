@@ -33,7 +33,7 @@ public class TransferService {
         Long to = request.toAccountId();
 
         if(from.equals(to)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot transfer to and from the same account");
         }
 
         Account fromAccount = accountService.getAccount(from);
@@ -41,7 +41,7 @@ public class TransferService {
 
         long fromAccountBalance = accountService.getBalance(from);
         if(!fromAccount.isExternal() && fromAccountBalance < request.amountPaise()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot transfer amount more than the account balance");
         }
 
         Transfer transfer = transferRepository.save(new Transfer());
