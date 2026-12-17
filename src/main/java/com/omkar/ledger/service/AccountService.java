@@ -3,11 +3,10 @@ package com.omkar.ledger.service;
 import com.omkar.ledger.entity.Account;
 import com.omkar.ledger.entity.EntryType;
 import com.omkar.ledger.entity.LedgerEntry;
+import com.omkar.ledger.exception.AccountNotFoundException;
 import com.omkar.ledger.repository.AccountRepository;
 import com.omkar.ledger.repository.LedgerEntryRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
@@ -27,7 +26,7 @@ public class AccountService {
     }
 
     public Account getAccount(Long id) {
-        return accountRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account with id " + id + " not found"));
+        return accountRepository.findById(id).orElseThrow(() -> new AccountNotFoundException(id));
     }
 
     public List<Account> getAllAccounts() {

@@ -5,12 +5,12 @@ import com.omkar.ledger.entity.Account;
 import com.omkar.ledger.entity.EntryType;
 import com.omkar.ledger.entity.LedgerEntry;
 import com.omkar.ledger.entity.Transfer;
+import com.omkar.ledger.exception.InsufficientBalanceException;
+import com.omkar.ledger.exception.SameAccountTransferException;
 import com.omkar.ledger.repository.LedgerEntryRepository;
 import com.omkar.ledger.repository.TransferRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class TransferService {
@@ -33,7 +33,7 @@ public class TransferService {
         Long to = request.toAccountId();
 
         if(from.equals(to)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot transfer to and from the same account");
+            throw new SameAccountTransferException();
         }
 
         Account fromAccount = accountService.getAccount(from);
@@ -41,7 +41,7 @@ public class TransferService {
 
         long fromAccountBalance = accountService.getBalance(from);
         if(!fromAccount.isExternal() && fromAccountBalance < request.amountPaise()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot transfer amount more than the account balance");
+            throw new InsufficientBalanceException();
         }
 
         Transfer transfer = transferRepository.save(new Transfer());
